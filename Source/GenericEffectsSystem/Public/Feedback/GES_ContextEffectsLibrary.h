@@ -11,6 +11,7 @@
 #include "GES_ContextEffectsLibrary.generated.h"
 
 class UNiagaraSystem;
+class UParticleSystem;
 class USoundBase;
 struct FFrame;
 

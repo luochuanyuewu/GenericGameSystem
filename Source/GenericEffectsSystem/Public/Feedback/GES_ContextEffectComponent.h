@@ -16,6 +16,7 @@ class UAudioComponent;
 class UGES_ContextEffectsLibrary;
 class UNiagaraComponent;
 class UObject;
+class UParticleSystemComponent;
 class USceneComponent;
 struct FFrame;
 struct FHitResult;

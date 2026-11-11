@@ -7,6 +7,12 @@
 #include "Kismet/GameplayStatics.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Particles/ParticleSystem.h"
+#include "Particles/ParticleSystemComponent.h"
+#include "Runtime/Launch/Resources/Version.h"
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+#include "CascadeFunctionLibrary.h"
+#endif
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(GES_ContextEffectsSubsystem)
 
@@ -109,16 +115,28 @@ void UGES_ContextEffectsSubsystem::SpawnContextEffects(UObject* WorldContextObje
 		if (Input.bAttached)
 		{
 			// Spawn Particle Systems Attached, add Niagara Component to List of NCs
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+			UParticleSystemComponent* ParticleComponent = UCascadeFunctionLibrary::SpawnEmitterAttached(ParticleSystem, Input.ComponentToAttach, Input.Bone, Input.LocationOffset,
+			                                                                                            Input.RotationOffset, Input.VFXScale, EAttachLocation::KeepRelativeOffset, true,
+			                                                                                            EPSCPoolMethod::None,
+			                                                                                            true);
+#else
 			UParticleSystemComponent* ParticleComponent = UGameplayStatics::SpawnEmitterAttached(ParticleSystem, Input.ComponentToAttach, Input.Bone, Input.LocationOffset,
 			                                                                                     Input.RotationOffset, Input.VFXScale, EAttachLocation::KeepRelativeOffset, true,
 			                                                                                     EPSCPoolMethod::None,
 			                                                                                     true);
+#endif
 			Output.ParticlesComponents.Add(ParticleComponent);
 		}
 		else
 		{
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+			UParticleSystemComponent* ParticleComponent = UCascadeFunctionLibrary::SpawnEmitterAtLocation(WorldContextObject, ParticleSystem, Input.Location, Input.Rotation, Input.VFXScale, true,
+			                                                                                              EPSCPoolMethod::None, true);
+#else
 			UParticleSystemComponent* ParticleComponent = UGameplayStatics::SpawnEmitterAtLocation(WorldContextObject, ParticleSystem, Input.Location, Input.Rotation, Input.VFXScale, true,
 			                                                                                       EPSCPoolMethod::None, true);
+#endif
 			Output.ParticlesComponents.Add(ParticleComponent);
 		}
 	}
@@ -211,16 +229,28 @@ void UGES_ContextEffectsSubsystem::SpawnContextEffectsExt(const AActor* Spawning
 				if (Input.bAttached)
 				{
 					// Spawn Particle Systems Attached, add Niagara Component to List of NCs
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+					UParticleSystemComponent* ParticleComponent = UCascadeFunctionLibrary::SpawnEmitterAttached(ParticleSystem, Input.ComponentToAttach, Input.Bone, Input.LocationOffset,
+					                                                                                            Input.RotationOffset, Input.VFXScale, EAttachLocation::KeepRelativeOffset, true,
+					                                                                                            EPSCPoolMethod::None,
+					                                                                                            true);
+#else
 					UParticleSystemComponent* ParticleComponent = UGameplayStatics::SpawnEmitterAttached(ParticleSystem, Input.ComponentToAttach, Input.Bone, Input.LocationOffset,
 					                                                                                     Input.RotationOffset, Input.VFXScale, EAttachLocation::KeepRelativeOffset, true,
 					                                                                                     EPSCPoolMethod::None,
 					                                                                                     true);
+#endif
 					Output.ParticlesComponents.Add(ParticleComponent);
 				}
 				else
 				{
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+					UParticleSystemComponent* ParticleComponent = UCascadeFunctionLibrary::SpawnEmitterAtLocation(SpawningActor, ParticleSystem, Input.Location, Input.Rotation, Input.VFXScale, true,
+					                                                                                              EPSCPoolMethod::None, true);
+#else
 					UParticleSystemComponent* ParticleComponent = UGameplayStatics::SpawnEmitterAtLocation(SpawningActor, ParticleSystem, Input.Location, Input.Rotation, Input.VFXScale, true,
 					                                                                                       EPSCPoolMethod::None, true);
+#endif
 					Output.ParticlesComponents.Add(ParticleComponent);
 				}
 			}

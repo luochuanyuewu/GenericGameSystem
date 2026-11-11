@@ -43,6 +43,12 @@ public class GenericEffectsSystem : ModuleRules
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
+
+		// UE 5.9 moved Cascade/UParticleSystem out of Engine into the CascadeRuntime plugin module.
+		if (Target.Version.MajorVersion > 5 || (Target.Version.MajorVersion == 5 && Target.Version.MinorVersion >= 9))
+		{
+			PublicDependencyModuleNames.Add("CascadeRuntime");
+		}
 		
 		
 		DynamicallyLoadedModuleNames.AddRange(

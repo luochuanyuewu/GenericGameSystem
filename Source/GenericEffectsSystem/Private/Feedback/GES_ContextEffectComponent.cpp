@@ -6,6 +6,7 @@
 #include "GameplayTagAssetInterface.h"
 #include "Engine/World.h"
 #include "Feedback/GES_ContextEffectsSubsystem.h"
+#include "Particles/ParticleSystemComponent.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
 #include "GES_LogChannels.h"
 

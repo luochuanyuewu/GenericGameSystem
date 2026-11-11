@@ -7,11 +7,16 @@
 #include "Kismet/GameplayStatics.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Particles/ParticleSystem.h"
 #include "Feedback/GES_ContextEffectsInterface.h"
 #include "Feedback/GES_ContextEffectsLibrary.h"
 #include "Feedback/GES_ContextEffectsPreviewSetting.h"
 #include "Feedback/GES_ContextEffectsSubsystem.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Runtime/Launch/Resources/Version.h"
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+#include "CascadeFunctionLibrary.h"
+#endif
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(GES_AnimNotify_ContextEffects)
 
@@ -293,8 +298,13 @@ void UGES_AnimNotify_ContextEffects::PerformEditorPreview(AActor* OwningActor, F
 				// Cycle through Particle Systems and call Spawn System Attached, passing in relevant data
 				for (UParticleSystem* ParticleSystem : TotalParticleSystems)
 				{
+#if ENGINE_MAJOR_VERSION > 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 9)
+					UCascadeFunctionLibrary::SpawnEmitterAttached(ParticleSystem, MeshComp, SocketName, LocationOffset,
+					                                              RotationOffset, VFXProperties.Scale, EAttachLocation::KeepRelativeOffset, true, EPSCPoolMethod::None, true);
+#else
 					UGameplayStatics::SpawnEmitterAttached(ParticleSystem, MeshComp, SocketName, LocationOffset,
 					                                       RotationOffset, VFXProperties.Scale, EAttachLocation::KeepRelativeOffset, true, EPSCPoolMethod::None, true);
+#endif
 				}
 			}
 		}
